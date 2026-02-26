@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store</title>
+    <style>
+        :root {
+            --primary-color: #43ebee;
+            --primary-dark: #c2de11;
+            --background-color: #b5bfc9;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+            --success-color: #2a9d8f;
+            --success-bg: #e9f5f4;
+            --border-color: #e9ecef;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d172ab, #4cc9f0);
+            color: rgb(111, 18, 18);
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .success-message {
+            background-color: var(--success-bg);
+            color: var(--success-color);
+            border-left: 5px solid var(--success-color);
+            padding: 15px 20px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(46, 183, 167, 0.945);
+            animation: slideDown 0.4s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: #6eeab8;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 220px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f3f5;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .no-image-text {
+            color: #adb5bd;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .product-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.4em;
+            margin: 0 0 10px 0;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        .product-desc {
+            color: #56cd93;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(67, 207, 238, 0.595);
+        }
+
+        .btn-buy:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 6px 15px rgba(238, 235, 67, 0.748);
+            transform: translateY(-2px);
+        }
+
+        .btn-buy:active {
+            transform: translateY(0);
+        }
+
+        .empty-state {
+            text-align: center;
+            font-size: 1.2em;
+            color: #868e96;
+            padding: 60px;
+            grid-column: 1 / -1;
+            background: white;
+            border-radius: 12px;
+            border: 1px dashed #dee2e6;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to My Store</h1>
+        <p>Discover our amazing products</p>
+    </header>
+
+    <div class="container">
+        {% if message %}
+        <div class="success-message">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image-container">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <span class="no-image-text">No Image Preview</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        {% if product.description %}
+                        <p class="product-desc">{{ product.description }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <div class="product-price">₹{{ product.price }}</div>
+                        <form action="{% url 'checkout' product.id %}" method="POST">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="1" min="1"
+                                style="width:60px; padding:6px; margin-bottom:10px; border-radius:6px; border:1px solid #ccc;">
+                            <button type="submit" class="btn-buy">Buy Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No products available right now.</h3>
+                <p>Please check back later!</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- My Orders Section -->
+        <hr style="margin:60px 0;">
+        <h2>My Orders</h2>
+        {% if orders %}
+        <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <ul style="list-style:none; padding:0;">
+                {% for order in orders %}
+                <li style="padding:10px 0; border-bottom:1px solid #eee;">
+                    <strong>{{ order.product.name }}</strong><br>
+                    Quantity: {{ order.quantity }}<br>
+                    Total: ₹{{ order.total_price }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <p>No orders yet.</p>
+        {% endif %}
+
+    </div>
+</body>
+
+</html>
+
+

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Cancelled</title>
+    <style>
+        body { font-family: sans-serif; background: linear-gradient(135deg, #a8edea, #fed6e3); text-align:center; padding:50px; }
+        .message { background: #c6ed78; color: #0b381e; padding: 30px; border-radius: 12px; display:inline-block; }
+        a.btn { display:inline-block; margin-top:20px; padding:10px 20px; background:#2f550cc7; color:white; text-decoration:none; border-radius:6px; }
+        a.btn:hover { background:#f6b00b; }
+    </style>
+</head>   
+<body>
+    <div class="message">
+        <h1>Payment Cancelled!</h1>
+        <p>Your payment was not completed.</p>
+        <a class="btn" href="{% url 'home' %}">Go Back Home</a>
+    </div>
+</body>
+</html>
